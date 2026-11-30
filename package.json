@@ -1,0 +1,12 @@
+{
+  "name": "test-coolify",
+  "version": "1.0.0",
+  "description": "Application de démonstration Node.js prête à déployer sur Coolify",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
