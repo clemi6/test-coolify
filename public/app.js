@@ -2,14 +2,9 @@ const elHostname = document.getElementById('val-hostname');
 const elUptime = document.getElementById('val-uptime');
 const elRuntime = document.getElementById('val-runtime');
 const elPlatform = document.getElementById('val-platform');
-const elVisits = document.getElementById('val-visits');
 const elEnvBanner = document.getElementById('env-banner');
-const elLatency = document.getElementById('latency-badge');
-const elConsole = document.getElementById('console-output');
 const elStatusPill = document.getElementById('status-pill');
 const elStatusText = document.getElementById('status-text');
-const btnPing = document.getElementById('btn-ping');
-const btnHealth = document.getElementById('btn-health');
 
 let currentUptimeSeconds = null;
 
@@ -54,50 +49,23 @@ function renderEnvBanner(coolify) {
 }
 
 async function fetchStatus() {
-  const start = performance.now();
   try {
     const response = await fetch('/api/status', { cache: 'no-store' });
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
     const data = await response.json();
-    const elapsedMs = Math.round(performance.now() - start);
 
     elHostname.textContent = data.hostname || '—';
     currentUptimeSeconds = data.uptimeSeconds;
     elUptime.textContent = formatUptime(currentUptimeSeconds);
     elRuntime.textContent = data.nodeVersion || '—';
     elPlatform.textContent = data.platform || '—';
-    elVisits.textContent = String(data.visits ?? '—');
 
     renderEnvBanner(data.coolify);
     setStatus(true);
-    elLatency.textContent = `Latence : ${elapsedMs} ms`;
-    elConsole.textContent = JSON.stringify(data, null, 2);
-  } catch (err) {
+  } catch {
     setStatus(false);
-    elLatency.textContent = '';
-    elConsole.textContent = `Erreur /api/status : ${err.message}`;
-  }
-}
-
-async function checkHealth() {
-  const start = performance.now();
-  try {
-    const response = await fetch('/health', { cache: 'no-store' });
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-    const data = await response.json();
-    const elapsedMs = Math.round(performance.now() - start);
-
-    setStatus(data.status === 'ok');
-    elLatency.textContent = `Healthcheck : ${elapsedMs} ms`;
-    elConsole.textContent = JSON.stringify(data, null, 2);
-  } catch (err) {
-    setStatus(false);
-    elLatency.textContent = '';
-    elConsole.textContent = `Erreur /health : ${err.message}`;
   }
 }
 
@@ -107,8 +75,5 @@ setInterval(() => {
     elUptime.textContent = formatUptime(currentUptimeSeconds);
   }
 }, 1000);
-
-btnPing.addEventListener('click', fetchStatus);
-btnHealth.addEventListener('click', checkHealth);
 
 fetchStatus();

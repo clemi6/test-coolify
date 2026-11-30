@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>test-coolify — Déployé avec Coolify</title>
+  <title>test-coolify — Voilà, c'est déployé !</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
@@ -21,9 +21,9 @@
     </header>
 
     <section class="hero">
-      <h1>Déployé avec Coolify</h1>
+      <h1>Voilà, c'est déployé !</h1>
       <p class="subtitle">
-        Stack automatique : <code>GitHub → Nixpacks → Docker → Traefik HTTPS</code>
+        Déployé automatiquement avec Coolify — <code>GitHub → Nixpacks → Docker → Traefik HTTPS</code>
       </p>
     </section>
 
@@ -49,25 +49,7 @@
         <strong class="card-value mono" id="val-runtime">—</strong>
         <span class="card-hint" id="val-platform">—</span>
       </article>
-
-      <article class="card">
-        <span class="card-label">Requêtes reçues</span>
-        <strong class="card-value mono" id="val-visits">—</strong>
-        <span class="card-hint">Compteur en mémoire</span>
-      </article>
     </section>
-
-    <section class="actions">
-      <button type="button" class="btn btn-primary" id="btn-ping">
-        Ping /api/status
-      </button>
-      <button type="button" class="btn btn-secondary" id="btn-health">
-        Vérifier /health
-      </button>
-      <span class="latency" id="latency-badge"></span>
-    </section>
-
-    <pre class="console-output" id="console-output" aria-live="polite"></pre>
 
     <footer class="footer">
       <span>Dépôt GitHub :</span>

@@ -7,12 +7,10 @@ const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
-let visits = 0;
-
 const STATIC_ROUTES = {
-  '/': { file: 'index.html', contentType: 'text/html; charset=utf-8', countVisit: true },
-  '/style.css': { file: 'style.css', contentType: 'text/css; charset=utf-8', countVisit: false },
-  '/app.js': { file: 'app.js', contentType: 'application/javascript; charset=utf-8', countVisit: false },
+  '/': { file: 'index.html', contentType: 'text/html; charset=utf-8' },
+  '/style.css': { file: 'style.css', contentType: 'text/css; charset=utf-8' },
+  '/app.js': { file: 'app.js', contentType: 'application/javascript; charset=utf-8' },
 };
 
 /**
@@ -60,7 +58,6 @@ const server = http.createServer((req, res) => {
   }
 
   if (urlPath === '/api/status') {
-    visits += 1;
     sendJson(res, 200, {
       app: 'test-coolify',
       version: '1.0.0',
@@ -70,7 +67,6 @@ const server = http.createServer((req, res) => {
       platform: `${os.platform()} (${os.arch()})`,
       uptimeSeconds: Math.floor(process.uptime()),
       serverTime: new Date().toISOString(),
-      visits,
       coolify: {
         branch: process.env.COOLIFY_BRANCH || null,
         url: process.env.COOLIFY_URL || null,
@@ -82,9 +78,6 @@ const server = http.createServer((req, res) => {
 
   const staticRoute = STATIC_ROUTES[urlPath];
   if (staticRoute) {
-    if (staticRoute.countVisit) {
-      visits += 1;
-    }
     serveStatic(res, staticRoute);
     return;
   }
